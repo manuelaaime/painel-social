@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "painel-social-api",
+  "main": "../src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "painel-social", "migrations_dir": "../migrations" }],
+  "triggers": { "crons": ["*/5 * * * *", "0 * * * *"] },
+  "vars": {
+    // Fuso dos relatórios diários, em minutos (Brasília = -180).
+    "TZ_OFFSET_MIN": "-180",
+    // Chamadas ao Instagram por execução. O plano gratuito da Cloudflare permite 50; no pago pode subir para 400.
+    "CALL_BUDGET": "44"
+  }
+}
